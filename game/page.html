@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>练秋湖假日 · 华为练秋湖研发中心漫游</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#8bc3da;color:#fff;font:15px/1.5 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;overflow:hidden;user-select:none;--g:clamp(18px,2.3vw,40px);--mint:#90f3cb;--dark:#102b37}
+button{font:inherit;font-weight:600;cursor:pointer;color:inherit;display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:0 17px;border-radius:13px;border:0;background:transparent;transition:.18s;touch-action:manipulation}button:hover{background:#456069;transform:translateY(-1px)}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid #f0ba45}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}#world,#ui,#garage{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#world{display:block;cursor:grab}#world:active{cursor:grabbing}#ui,#garage{pointer-events:none}button,dialog,#stick,#tools,#mapbtn,#pad{pointer-events:auto}[hidden]{display:none!important}
+#ui{background:linear-gradient(#16374744,transparent 20%,transparent 73%,#10223055)}.glass{background:#0b2232da;backdrop-filter:blur(16px);box-shadow:0 6px 24px #0a243523,inset 0 0 0 1px #fff2;border-radius:16px}.row,.stack,.brand,#tools,#prompt,#dock,.swatches{display:flex;align-items:center;gap:10px}.row{justify-content:space-between}.stack{flex-direction:column;gap:0}.brand{font:bold italic 24px Arial;letter-spacing:-1.4px}.brand svg{width:40px;height:34px}.brand small{font:600 15px system-ui;letter-spacing:.12em;padding-left:12px;border-left:1px solid #fff6;margin-left:3px}header{position:absolute;top:var(--g);left:var(--g);right:var(--g)}#tools{gap:6px;padding:5px;border-radius:40px}#tools button{padding:0 11px;min-height:40px;border-radius:40px}#tools button:first-child{padding:0 15px;background:#effbf8;color:var(--dark)}#tools button:first-child:hover{background:var(--mint)}.brand{text-shadow:0 2px 8px #0005}
+#quest{position:absolute;top:calc(var(--g) + 69px);left:var(--g);padding:15px 19px;min-width:245px}#quest .label,.eyebrow{color:var(--mint);font-weight:600;font-size:13px;letter-spacing:.12em}#task{font-size:19px;letter-spacing:.02em;margin:4px 0 1px;font-weight:bold}#detail{color:#dce8e8;font-size:14px}.progress{display:flex;gap:4px;margin-top:12px}.progress i{height:3px;flex:1;border-radius:4px;background:#ffffff30}.progress i.on{background:var(--mint)}
+#marker{position:absolute;display:flex;align-items:center;flex-direction:column;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 6px #0003)}#goal{font:700 13px/1.7 system-ui;padding:3px 11px;background:#122c39eb;color:#fff;border-radius:9px;white-space:nowrap}#marker i{display:block;margin-top:7px;width:16px;height:16px;border-right:5px solid #ffdc68;border-bottom:5px solid #ffdc68;transform:rotate(45deg);animation:b 1.6s ease infinite}@keyframes b{50%{translate:0 -5px}}
+#mapbtn{position:absolute;bottom:var(--g);left:var(--g);padding:5px;border-radius:50%;width:clamp(146px,14vw,194px);aspect-ratio:1;background:#122a37b0;box-shadow:0 0 0 2px #fffc,0 5px 15px #0003}#mini{display:block;width:100%;height:100%;border-radius:50%}#dock{position:absolute;bottom:var(--g);left:50%;transform:translateX(-50%);flex-direction:column;gap:14px;white-space:nowrap}#hint{font-size:14px;display:flex;align-items:center;gap:14px;padding:10px 19px;border-radius:26px}kbd{border:1px solid #abc3c8;border-radius:5px;min-width:23px;display:inline-block;padding:1px 5px;text-align:center;margin-right:4px;font:600 12px/1.5 Arial;letter-spacing:.05em}
+.primary,#prompt{background:var(--mint);color:#072e36;font-weight:bold}#prompt{padding:0 20px 0 11px;min-height:47px;box-shadow:0 3px 18px #05172e55}#prompt kbd{color:white;background:var(--dark);padding:4px 9px;font-size:15px;border:0}.primary:hover,#prompt:hover{background:#b3ffdf}
+#mode{position:absolute;right:var(--g);bottom:var(--g);text-align:right;text-shadow:0 2px 6px #082230aa;font-weight:bold}#speed{font:italic 800 46px/1 Arial}#vehicle{display:block;font-size:15px;margin-top:5px}#toast{position:absolute;top:18%;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;padding:12px 20px;text-align:center;border-radius:28px}
+#garage{background:linear-gradient(0deg,#061825bb,transparent 29%,transparent 72%,#081e2b66);text-shadow:0 1px 10px #001f3640}#garage h1{margin:0;font-size:clamp(29px,4vw,58px);line-height:1.3}#garage .eyebrow{color:#f0fff7}#modelhead{position:absolute;left:var(--g);top:var(--g)}#spec{font-size:15px}.choices{position:absolute;bottom:var(--g);width:100%;display:flex;align-items:center;flex-direction:column;gap:16px}#options{display:flex;align-items:center;padding:5px;gap:5px}#options .selected{background:#f3fcf9;color:var(--dark)}.swatches{gap:12px}.swatches button{min-height:32px;width:32px;height:32px;border:2px solid white;box-shadow:0 2px 10px #0014;padding:0;border-radius:50%}.swatches button.selected{outline:3px solid var(--mint);outline-offset:3px}.swatches span{width:70px;font-size:14px}#accept{height:52px;min-width:210px;font-size:17px}#cancel{position:absolute;top:var(--g);right:var(--g)}#garage #gHint{font-size:14px;margin-top:7px;color:#e8fffa}
+dialog{width:min(490px,93vw);max-height:91dvh;padding:23px;border:0;color:#142f39;background:#f3f8f6;border-radius:22px;box-shadow:0 15px 88px #06172955}dialog::backdrop{background:#04213288;backdrop-filter:blur(7px)}h2{margin:0;font-size:23px}dialog button:hover{background:#d9e9e4}dialog button{background:#e3efed}dialog p{line-height:1.8;margin:14px 0}#big{width:100%;height:auto;border-radius:12px;margin-top:12px}#mapPanel{width:min(730px,94vw)}#mapPanel p{margin-bottom:0}#restart{color:#af3c2b}#err{position:fixed;bottom:0;width:100%;background:#872e15;color:white;text-align:center;padding:15px}#pad,#stick{display:none}
+@media(pointer:coarse),(max-width:760px){#hint{display:none}#pad{position:absolute;right:18px;bottom:24px;display:flex;gap:9px;align-items:end}#pad button{padding:0 14px;min-height:50px;background:#112c3dd4;border:1px solid #fff6;border-radius:38px;font-size:14px;touch-action:none}#stick{width:108px;height:108px;position:absolute;left:18px;bottom:22px;border-radius:50%;border:2px solid #fff8;background:#0a2a3a55;display:grid;place-items:center;touch-action:none}#thumb{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 3px 11px #0003}#dock{bottom:94px;left:auto;right:20px;transform:none}#mapbtn{bottom:153px;width:107px}#mode{bottom:160px}#speed{font-size:30px}.brand{font-size:19px}.brand small{display:none}.brand svg{width:31px}#tools{gap:0;padding:3px}#tools button{min-height:35px;padding:0 8px}#tools button:first-child{padding:0 11px;font-size:14px}#tools button svg{width:18px}#quest{min-width:188px;top:70px;padding:10px 13px}#task{font-size:16px}#detail,#quest .label{font-size:12px}.progress{margin-top:7px}#toast{top:33%}#options{gap:0;padding:4px}#options button{padding:0 9px;font-size:14px;min-height:40px}#spec{font-size:13px}#modelhead{max-width:74%}}
+@media(max-height:560px){#mapbtn{width:80px;bottom:119px}#stick{width:86px;height:86px}#quest{top:66px}#mode{bottom:122px}#vehicle{display:none}#garage h1{font-size:25px}#gHint{display:none}.choices{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}.swatches{gap:9px}.swatches button{width:24px;height:24px;min-height:24px}.swatches span{display:none}#accept{min-width:110px;height:42px;font-size:14px}#options button{padding:0 8px}}
+@media(max-width:420px){.brand{font-size:16px;gap:4px;letter-spacing:-.6px}.brand svg{width:25px}#tools button:first-child svg{display:none}#options button{font-size:13px;padding:0 8px}#pad button{padding:0 10px}}
+@media(max-width:360px){.swatches{gap:9px}.swatches span{width:48px}.swatches button{width:28px;min-height:28px;height:28px}#options button{font-size:12px;padding:0 5px}.brand svg{display:none}#pad button{padding:0 7px}}
+#garage.inspection .choices,#garage.inspection #cwOpen{display:none}
+#garage.inspection #badge,#garage.inspection #badgeBack{background:#0d2938e8;margin-right:6px;border:1px solid #c7dce655}
+#garage.inspection #modelhead{max-width:calc(100vw - 128px)}
+#garage.inspection #gHint{text-shadow:0 2px 4px #041e2b}
+@media(max-width:860px),(max-height:560px){
+ #garage.inspection .eyebrow,#garage.inspection #meshInfo,#garage.inspection #spec,#garage.inspection #carName,#garage.inspection #gHint{display:none}
+ #garage.inspection #badge,#garage.inspection #badgeBack{margin:0 3px 2px 0;min-height:34px;padding:6px 10px}
+}
+#badgeBack,#badge{margin-top:10px;padding:8px 14px;border-radius:20px;color:#fff;font-size:13px}#loading{position:fixed;inset:0;z-index:50;background:#112b35;color:#eee;text-align:center;padding-top:46vh;letter-spacing:3px}#err{z-index:99}
+#area{position:absolute;top:var(--g);left:50%;transform:translateX(-50%);padding:10px 22px;font-weight:550;font-size:14px;letter-spacing:.09em;border-radius:30px;white-space:nowrap}
+#tools button.chosen{background:#b7edcd;color:#17332c}
+#mapPanel{width:min(800px,95vw);padding:18px}#mapPanel h2{font-size:19px}#big{cursor:crosshair}#visited{font-size:13px}#cancelNav{font-size:12px;padding:0 7px;min-height:30px}
+#mapPanel p{font-size:12px;color:#486560;margin:9px 0 0}#stations{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#stations button{justify-content:start;gap:7px;padding:6px 12px;min-height:36px;font-size:14px}#stations b{display:grid;place-items:center;font:600 13px Arial;border-radius:6px;background:#175c54;color:white;width:24px;height:24px}#stations button:hover{background:#bdddd1}
+.trip{font-size:14px;margin:6px 0 10px}#roundTrip{background:#ac4435;color:white;font-size:13px;min-height:30px;margin-left:auto;margin-right:6px}#homeBase{font-size:13px;min-height:30px;background:#194c49;color:white}#big{max-height:47vh;object-fit:contain}
+@media(max-width:950px){#area{display:none}}@media(max-width:540px){.trip span{font-size:11px}#roundTrip,#homeBase{font-size:12px;padding:0 9px}#stations{grid-template-columns:repeat(2,1fr)}#mapPanel{padding:12px}.brand small{display:none}#tools button{padding:0 6px}}
+
+#tools #performanceButton{gap:8px;font-size:13px;padding:0 13px;background:#15464d;color:#ecfff9}
+#framerate{font:600 12px ui-monospace,monospace;color:#bcf5cd;white-space:nowrap}
+#graphics{width:min(432px,94vw)}#graphics h2{font-size:21px}#graphicsSummary{font-size:14px;font-weight:650;color:#176058;margin:12px 0 18px}
+#graphics .presets{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#graphics .presets button{display:flex;flex-direction:column;align-items:start;gap:5px;padding:13px 15px;font-weight:bold;border-radius:13px;font-size:16px}
+#graphics .presets small{font-size:12px;font-weight:450;opacity:.87;text-align:left}
+#graphics .presets .active{background:#16554d;color:#fff}#adaptive{grid-column:1/3}
+#graphics input{cursor:pointer}#graphics label{margin:18px 0 0;font-size:14px}#fpsSwitch{width:18px;height:18px;accent-color:#16554d}
+@media(max-width:1150px){#area{display:none}}
+@media(max-width:850px){#perfName{display:none}.brand small{display:none}}
+@media(max-width:560px){.brand{font-size:0}.brand svg{display:block;width:28px}#tools #performanceButton{padding:0 8px}#framerate{font-size:11px}}
+@media(max-width:365px){.brand{display:none}header.row{justify-content:center}#tools button{padding:0 5px}}
+
+#backGuide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#clearance{position:absolute;bottom:20%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:8px 16px;font-size:13px;border-radius:22px;background:#061e28ce;pointer-events:none}#gear:not(:empty){display:inline-block;color:#b7ffe3;font:700 19px Arial;vertical-align:7px;padding:4px 8px;margin-right:10px;border:1px solid #b7ffe396;border-radius:8px;background:#102f3999}
+.nearby{display:flex;gap:7px;margin-top:8px}.nearby button{flex:1;font-size:13px;padding:0 5px;min-height:34px;background:#d2e8dd;color:#10473f;border-radius:9px}.nearby button:hover{background:#a7d9be}
+</style><style>
+#cwOpen{margin:10px 0 0 6px;font-size:13px;padding:8px 14px;border-radius:20px}
+#garage.coach .choices,#garage.coach #badge,#garage.coach #cwOpen,#garage.coach #gHint,#garage.coach #spec,#garage.coach #meshInfo{display:none}
+#cwBar{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:7px;color:#fff;font-size:13px}
+#cwRead{padding:5px 12px;border-radius:16px;background:#142b37bf;letter-spacing:.06em}
+.cwRow{display:flex;align-items:center;gap:4px;max-width:99vw;padding:3px}
+.cwRow button{min-height:40px;white-space:nowrap;padding:0 13px;border-radius:15px}
+.cwRow button.selected{background:#cdf7e0;color:#144035}
+.cwGrip{position:absolute;border-radius:50%;margin:-18px;min-height:36px;width:36px;padding:0;background:#103842ad;border:1px solid #eafffc;font-size:19px;box-shadow:0 0 0 5px #f6fffd26}
+@media(max-width:570px),(max-height:570px){.cwRow button{padding:0 clamp(4px,1.7vw,10px);min-height:35px;font-size:12px}.cwRow{gap:2px}.cwGrip{min-height:31px;width:31px;margin:-15px}#cwBar{gap:3px}#garage.coach .eyebrow{display:none}#garage.coach h1{font-size:21px}#cwOpen,#badge{padding:5px 10px;min-height:33px}}
+@media(max-height:450px){#cwRead{display:none}.cwRow button{min-height:30px}#cwBar{bottom:4px}}
+</style><style>
+.roadGrip{position:fixed;transform:translate(-50%,-50%);padding:0;pointer-events:auto;width:32px;height:32px;min-height:0;z-index:7;color:#fff;font-size:20px;line-height:25px;border-radius:50%;background:rgba(11,35,40,.68);border:1px solid #ffffffba;box-shadow:0 0 0 5px #d6fff723}
+.roadGrip:hover{background:#0a685c;transform:translate(-50%,-50%)}.roadGrip:active{transform:translate(-50%,-50%) scale(.93)}
+#ui.boarding>*:not(#arriveSkip):not(#arriveLabel){display:none!important}
+#arriveLabel,#arriveSkip{position:fixed;bottom:6%;padding:10px 18px;border-radius:22px;font-size:14px;color:#f1fffa;z-index:9}
+#arriveLabel{left:4%}#arriveSkip{right:4%;pointer-events:auto}
+#cwExtras{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+#cwExtras button{min-height:32px;padding:4px 12px;border-radius:18px;font-size:13px;background:#112733c7;color:#e4fffa}
+#cwExtras button.selected{color:#10212b;background:#90f3cb}
+#cwRead{max-width:95vw;text-align:center}
+@media(max-height:530px){#cwExtras button{min-height:28px;padding:2px 7px;font-size:11px}#cwExtras{gap:2px}}
+#lakeHud{position:absolute;pointer-events:none;right:var(--g);top:41%;max-width:46vw;display:grid;gap:7px;background:#071f29ce;box-shadow:0 10px 35px #0a27352a;border-radius:20px;font-size:13px;color:#e4f3ef}
+#lakeHud:has(#lakeCast:not([hidden])){padding:16px;border:1px solid #ffffff35}
+#lakeCast,#moor{pointer-events:auto;touch-action:none;color:#11352f;background:#a9f8de}#moor{display:none}
+#fishBook{pointer-events:auto;cursor:pointer;line-height:1.7}#fishBook summary{color:#bce2d6}#fishPages{white-space:pre-line;font-variant-numeric:tabular-nums}#fishTip{font-weight:650;font-size:16px}#catchLog{opacity:.86;font-variant-numeric:tabular-nums}
+#fishPower{position:relative;height:7px;border-radius:7px;background:linear-gradient(to right,#ff8660,#f8d481 15%,#67e89c 27%,#67e89c 73%,#f8d481 85%,#ff8660)}
+#fishPower:after{position:absolute;content:"";height:14px;top:-4px;width:4px;border-radius:3px;left:var(--t);background:white;box-shadow:0 0 4px #113c45}
+#fishPower:not([hidden])~#lakeCast{min-height:55px}
+@media(max-width:650px){#lakeHud{top:32%;font-size:11px}#lakeHud:has(#lakeCast:not([hidden])){padding:8px}#fishTip{font-size:13px}.nearby{display:grid;grid-template-columns:1fr 1fr}}
+</style></head>
+<body><canvas id="world" aria-label="练秋湖开放街区"></canvas>
+<main id="ui"><section id="lakeHud"><div id="fishTip" hidden></div><div id="fishPower" hidden></div><span id="catchLog" hidden></span><details id="fishBook" hidden><summary>水湾鱼谱</summary><div id="fishPages"></div></details><button hidden id="lakeCast">E　抛竿</button><button hidden id="moor">靠岸</button></section><button id="arriveSkip" hidden class="glass">F　跳过</button><span id="arriveLabel" hidden class="glass"></span><button hidden class="roadGrip" id="roadGrip0">+</button><button hidden class="roadGrip" id="roadGrip1">+</button><button hidden class="roadGrip" id="roadGrip2">+</button><button hidden class="roadGrip" id="roadGrip3">+</button><canvas hidden id="backGuide"></canvas><span hidden id="clearance"></span>
+<header class="row"><div class="brand"><svg viewBox="0 0 44 36"><path d="M2 23Q20 -12 42 23M2 23Q22 5 42 23M2 20H42M4 27Q12 24 22 27T40 27M10 32Q16 30 22 32T34 32"/></svg>LAKEBOUND<small>练秋湖假日</small></div>
+<div id="tools" class="glass"><button id="open" title="打开车库 G"><svg viewBox="0 0 24 24"><path d="M3 17v-5l3-6h12l3 6v5H3ZM4 12h16M6 15h2m8 0h2M5 17v2m14-2v2"/></svg>选车</button>
+<button id="aerial" title="俯瞰园区 V" aria-label="俯瞰园区"><svg viewBox="0 0 24 24"><path d="m2 9 10-6 10 6-10 6zM2 13l10 6 10-6M2 17l10 6 10-6"/></svg></button><button id="light" title="时段与天气" aria-label="时段与天气"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></button>
+<button id="recover" title="返回起点 R" aria-label="返回起点"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.1 7M3 4v7h7"/></svg></button>
+<button id="performanceButton" title="画质与帧率 P" aria-label="画质与帧率"><span id="perfName">自动</span><span id="framerate">– FPS</span></button>
+<button id="info"  title="帮助" aria-label="帮助"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2Q12 12 12 14M12 17v.1"/></svg></button></div></header>
+<div id="area" class="glass"></div><section id="quest" class="glass"><div class="row label"><span id="chapter">湖西 · 出发</span><span id="meters"></span></div><div id="task">找到你的座驾</div><div id="detail">沿着路标靠近车辆</div><div class="progress"><i id="p1"></i><i id="p2"></i><i id="p3"></i><i id="p4"></i></div></section>
+<div id="marker"><span id="goal"></span><i></i></div>
+<button id="mapbtn" aria-label="查看地图" title="地图 M"><canvas id="mini" width="400" height="400"></canvas></button>
+<aside hidden id="valetTools" aria-label="自动泊车"><div class="parkTop"><i aria-hidden="true">P</i><div><strong id="parkLine" role="status"></strong><small id="parkHint"></small></div><span id="parkRange"></span></div><div class="parkKeys"><button type="button" hidden id="valetButton">B  开始泊车</button><button type="button" hidden id="valetView">C  车载视角</button></div></aside>
+<div id="dock"><button id="prompt" hidden></button><div id="hint" class="glass"></div></div>
+<div id="mode"><span id="gear"></span><span id="speed"></span><span id="unit"></span><span id="vehicle"></span></div>
+<div id="pad"><button id="boost">奔跑</button><button id="jump">跳跃</button><button id="turn">回正</button></div><div id="stick"><div id="thumb"></div></div>
+<div class="glass" id="toast" role="status" hidden></div>
+<button id="launch" title="手记、影展与摄影 N"><svg viewBox="0 0 24 24"><path d="M5 3h15v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-2 16c0-1.1.9-2 2-2h15M8 3v14m4-9h4"/></svg>手记<span>N</span></button><div id="timeTag" class="glass"></div></main><!--BOOK-->
+<section id="garage" hidden><div id="modelhead"><div class="eyebrow">LAKEBOUND　/　湖畔车库</div><h1 id="carName"></h1><div id="spec"></div><div id="gHint">拖动旋转 · 滚轮缩放</div><button id="badge" class="glass">车标特写</button><button id="badgeBack" class="glass" hidden>看整车</button><button id="cwOpen" class="glass" hidden>车门与座舱</button></div><button id="cancel" class="glass">取消</button>
+<button hidden class="cwGrip" id="cwGrip0"></button><button hidden class="cwGrip" id="cwGrip1"></button><button hidden class="cwGrip" id="cwGrip2"></button><button hidden class="cwGrip" id="cwGrip3"></button><div id="cwBar" hidden>
+ <div id="cwExtras"><button id="cwFilm">后排投影</button><button id="cwHold" hidden>暂停短片</button><button id="cwMute" hidden>打开声音</button><button id="cwCharge">双充电位</button><button id="cwLeather">切换内饰</button><button id="cwWelcome">迎宾演示</button></div>
+ <div id="cwRead" aria-live="polite"></div><div class="cwRow glass"><button id="cwDoor0"></button><button id="cwDoor1"></button><button id="cwDoor2"></button><button id="cwDoor3"></button><button id="cwAll">四门全开</button></div>
+ <div class="cwRow"><button id="cwWide" class="glass">整车</button><button id="cwView" class="primary">看主驾视角</button><button id="cwSkip" class="glass" hidden>跳过</button><button id="cwBack" class="glass">返回车库</button></div></div><div class="choices"><div id="options" class="glass"></div><div id="paints" class="swatches"></div><button id="accept" class="primary">选择这辆车</button></div></section>
+<style>
+#testUI{position:fixed;left:50%;transform:translateX(-50%);bottom:6vh;background:#0d2937eb;display:flex;align-items:center;gap:18px;padding:14px 18px;color:white;border-radius:18px;max-width:96%;white-space:nowrap;font-size:14px}#testUI progress{display:block;width:100%;height:6px;accent-color:#9effd1;margin-top:10px}
+#testUI button{border-radius:24px;background:#ffdc92;color:#132a34;font-size:14px;padding:0 12px}
+#testGo,#reportBtn{border-radius:12px;padding:0 14px;font-size:14px}#testGo{background:#16554d;color:white}
+#testActions{display:flex;gap:8px;margin-top:15px}
+#testResult{white-space:pre-line;font:500 14px/1.7 system-ui;color:#1a5145;font-variant-numeric:tabular-nums;margin:8px 0 0}#graphics .testInfo{font:400 13px/1.5 system-ui;color:#486762;margin:10px 0 0}
+</style><aside id="testUI" hidden><div><span id="testPhase"></span><progress id="testBar" max="18000" value="0"></progress></div><button id="testStop">结束</button></aside>
+<dialog id="graphics"  aria-labelledby="graphicsTitle">
+<div class="row"><h2 id="graphicsTitle">画质与帧率</h2><button data-close="graphics">完成</button></div>
+<p id="graphicsSummary"></p>
+<div class="presets">
+<button id="adaptive">自动调节<small>根据实际帧率调整，优先保持 30 FPS</small></button>
+<button id="level0">流畅<small>简化水面与阴影</small></button><button id="level1">均衡<small>保留湖面实时倒影</small></button>
+<button id="level2">高清<small>精细座舱与远景</small></button><button id="level3">极致<small>近景精细车模与光影</small></button>
+</div>
+<label class="row">显示实时帧率 <input id="fpsSwitch" type="checkbox" checked></label>
+<div id="testActions"><button id="testGo">18 秒性能测试</button><button hidden id="reportBtn">导出结果</button></div>
+<p class="testInfo">固定当前画质，依次测试晴天过桥、雨夜主驾、黄昏俯瞰。每段首秒预热，P95 表示 95% 的帧间隔不超过该值。可按 Esc 退出。</p><p id="testResult" role="status"></p>
+</dialog>
+<dialog id="help"><div class="row"><h2>怎么玩</h2><button data-close="help">关闭</button></div>
+<p>F9 开始录屏，再按 F9 停止并下载。右上角「录屏」可定时结束、切换含界面录制或回看上一段。默认只录三维场景和游戏环境声，打开地图会暂停。录制期间请勿关闭网页。</p>
+<p>M → 木舟码头。岸边按 F 登船，W/S 划桨，A/D 转向，C 切换视角，F 返航。岸边或船上按 E 抛竿，浮漂下沉时按 E 提竿，交替按住、松开空格保持张力。记录五种鱼的最佳长度后自动放流。垂钓和划船仅为虚构游戏项目。</p>
+<p>单人漫游时，M 地图选择「观光停机坪」，在机旁按 F 起飞。自动爬升飞到湖心后悬停。W/S 前后飞，A/D 转向，Q/E 降低或升高，空格悬停。C 切换机外、航拍和座舱，拖动环视，H 拍照。按 F 或达到航程上限后自动返航。空中不计地面打卡。</p>
+<p>靠近车辆按 F 上车，驾驶到湖对岸。停稳后再按 F，下车进咖啡厅，靠近柜台按 E 取单。回到湖西，在 D3 正门按 E 刷工卡进楼，在前台按 E 送达。驾车时长按 S 减速后倒车，按 W 切回前进。倒车辅助线仅估算静态碰撞边界。驾驶享界 S9T、S9 沿桥头车道靠近蓝色 P，约 34 米内出现提示。按空格刹停，松开后按 B 自动泊车，点车位号可切换目标。C 切俯视与车载镜头，方向键、刹车或 B 退出。自动演示会结束本次手动泊车挑战，不计成绩。地图上的黄色标记指向当前目标。</p>
+<p>靠近车辆按 F 播放上车或下车动作，再按 F 可跳过。车侧 ＋ 可开门，运动中再点可悬停。落座后空格提前关门。G → 享界 S9T → 车门与座舱可体验迎宾、双无线充电、后排投影。月亮桥西或双拱桥东停车后按 B 试泊，C 切换观察位置。</p>
+<p>WASD 或方向键移动，Shift 奔跑，空格跳跃或刹车，S 倒车。驾驶时 A / D 转向。拖动环视，滚轮缩放，步行时按 C 在第一人称和跟随视角间切换，驾驶享界 S9T 或 S9 时可进入主驾座舱，G 打开车库，V 切换俯瞰，M 查看八区地图和步行指引，R 返回起点。</p>
+<p>手机用左侧摇杆移动或转向。靠近物体时点击绿色按钮。可以骑自行车，或到任一站入口按 F 乘车。也可以在地图里选「最近车站」。车上用 C 切换靠窗、车内前视和车外跟随，拖动转头，列车停稳后按 F 下车。</p>
+<p>完成两项不同的任务，走到室外按 X 起跳。A / D 转向，按住空格连续挂住前方建筑，松手抛飞，空中再按接丝。W 收丝，Shift 俯冲，X 着陆。湖西起点按 T 挑战六环。J 查看任务和积分。选中目标后，跟随绿色路标到现场。小火车站入口按 F 搭乘，点线路上的到站名可预约下车。码头按 E 抛竿，咬钩时再按 E，按提示收线，出现鱼获卡才算成功。广场站附近的展台按 E 体验产品。M 查地图。N → 展会可看片、听新闻或进馆答题。N → 邮局集齐三封信可导出车票。M 选观光停机坪，F 起飞，C 切航拍，F 返航。靠近享界主驾按把手开门，F 落座，空格关门。也可以直接按 F 上车。停车后在月亮桥西或双拱桥东按 B 可演示泊车。K 播放一分钟环湖漫游，左右键切镜头，Esc 返回。H 自由摄影，回车拍照，Esc 退出。进度保存在本机。园区路线和车型均为自主建模示意。</p><button id="restart">重置咖啡任务及位置</button></dialog>
+<dialog id="mapPanel"><div class="row"><h2>练秋湖漫游</h2><span id="visited"></span><button id="cancelNav" hidden>取消指引</button><button data-close="mapPanel">关闭</button></div><div class="nearby" id="tourKeys"><button id="mapTown">B 水镇站 · 江南水巷</button><button id="mapFalls">E 春笋站 · 林间叠瀑</button><button id="mapParking">P 自动泊车</button></div><details id="campusGuide"><summary>华为练秋湖研发中心 · 实景对照与八站线路</summary>
+<div class="atlasBar"><button id="atlasPublic" type="button">公开导览图</button><button id="atlasGame" type="button">游戏地图</button><strong id="atlasScale"></strong></div>
+<div id="routeSketch" role="group" aria-label="选择车站查看片区"></div>
+<div class="atlasBar" aria-live="polite"><span id="atlasLegend"></span><span id="atlasCount"></span></div>
+<div id="placeZones" hidden></div>
+<h3 id="placeAbout" aria-live="polite"></h3>
+<p id="zoneStory"></p><div class="nearby"><button id="zoneWalk"></button><button id="zoneRide"></button></div>
+<p>选择站名可切换片区。圆点为楼号，亮线指向游戏中的下一站。两图比例不同，导航使用游戏坐标。</p>
+<h3>公开日程中的场所</h3>
+<div id="placeNamed"></div>
+<p>名称按 2026 Universal Cup 总决赛日程收录，B9 沿用原文“箐浦荟”。日程还提到中央大桥。游戏里的月桥、双拱桥是创作场景，未与实桥配对。</p>
+<h3>楼号导航</h3>
+<p>选择下方楼号可开启游戏内指引。无公开专名的点位仅作游戏标识，首层展馆、人物与任务均为虚构。H1 任务咖啡店与 F12 星光咖啡厅分开标注。</p>
+<p id="placeNote" role="status"></p>
+<div id="placeList"></div>
+<h3>资料来源</h3><div id="placeRefs"></div><p>点击资料链接才会访问外部网站。E 站依据实拍导览牌“春笋站”核对。</p>
+</details>
+<canvas id="big" width="1130" height="664"></canvas><div class="row trip"><span>选站导航 · 到站按 F 上车</span><button id="roundTrip">最近车站</button><button id="homeBase">寻找座驾</button></div><div id="stations"></div><div class="nearby"><button id="dockWalk">木舟码头 · 钓鱼</button><button id="helipad">观光停机坪</button><button id="eastCafe">H1　湖畔咖啡</button><button id="westLobby">D3　刷卡入楼</button></div><div class="nearby"><button id="mapTownGate">B　月洞门</button><button id="mapIsle">B15　岛上园林</button><button id="mapMotor">F　鸿蒙智行</button><button id="mapExpo">F　产品展台</button></div><p>点楼栋、站名或金色地标开启指引。到门前记录足迹，办公楼按 E 刷工卡，进楼后按 E 盖章。蓝色箭头代表你，红线是环线列车。站名依据实景导览牌。楼号用于游戏定位，楼位、展馆与任务是游戏设定。</p></dialog>
+<div id="loading">练秋湖假日　·　正在装载享界 S9T</div><div id="err" hidden></div><script>window.onerror=function(e){let a=document.getElementById('err');a.hidden=false;a.textContent='请用启用硬件加速的 Chrome 或 Edge 打开。'+e}</script>
+<script>/*THREE*/</script><script>/*SCENE*/</script></body></html>

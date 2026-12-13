@@ -1,0 +1,7 @@
+*
+!public/
+!public/**
+!serve.py
+!check.py
+!manifest.json
+!THREE-LICENSE.txt

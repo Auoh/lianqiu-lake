@@ -1,0 +1,57 @@
+# Lakebound · 练秋湖
+
+一个可以在浏览器里步行、乘车和划船的三维园区。场景取材于上海的华为练秋湖研发中心（Huawei Lianqiu Lake R&D Center）。你可以从双拱桥出发，乘小火车到江南水镇，再到湖边码头钓鱼。
+
+![游戏中的水镇、石拱桥和湖面](docs/lianqiu.jpg)
+
+本项目为独立创作，与华为没有官方隶属关系。建筑、道路、车辆、交互及技术演示均经过游戏化处理，不能用于实地导航或推断真实场所的内部布局。
+
+## 在本机运行
+
+需要 Python 3.9 以上版本和支持 WebGL 2 的桌面浏览器。游戏源码和运行所需的模型已随仓库提供，构建不需要安装第三方 Python 包。
+
+```sh
+python -B build.py
+python -B start.py --play
+```
+
+在 Linux 和 macOS 上可将 `python` 换成 `python3`。启动脚本默认监听本机回环地址，具体端口以终端为准。也可以在构建后用 Chrome 或 Edge 打开根目录生成的 `Play.html`。存档保存在当前浏览器，切换端口或打开方式可能使用不同的存档。
+
+## 试玩路线
+
+| 操作 | 用法 |
+| --- | --- |
+| WASD、鼠标 | 移动、调整视角 |
+| J | 打开任务、展台、风景和挑战，建议先体验新员工报到 |
+| E | 使用附近设施，进入展台，或在码头抛竿 |
+| F | 在木舟码头登船 |
+| X、空格 | 完成两项不同任务后按 X 起跳，按住空格连续挂楼，松手抛出 |
+| F9 | 开始或停止本机录屏，右上角可选时长 |
+| 网址参数 | `?tour=jiangnan` 前往水镇，`?tour=boat` 前往码头，`?portrait=classic` 使用原角色 |
+
+## 影片与本地资源
+
+公开仓库保留展台玩法、讲解字幕、播放器和影片清单。影片文件、语音母带、离线制作工程和缓存不随源码分发。没有视频时，片单会引导你前往展台，仍可查看原理和参与互动。
+
+如持有配套媒体包，将 `media.json` 对应的 MP4 放在 `site/public/assets/` 下并重新构建。文件名含内容哈希，构建会校验已有文件。再次构建时请保留这份媒体目录。
+
+## 开发
+
+- `game/build.py` 合并共享作用域的脚本和本地模型。`game/play.js` 负责输入和主循环，`game/trail.js` 管理任务与展台。
+- `intranet/` 包含可选内网服务和构建逻辑。根目录入口、`game/dist/` 和 `site/` 由构建生成。
+- 在根目录构建后可用 Node.js 运行下列回归测试。它们模拟浏览器逻辑，画面与性能还需要在实际设备上检查。
+
+```sh
+node offline-test.cjs
+node intranet/client-test.cjs
+node game/lake-test.cjs
+node game/swing-test.cjs
+node game/recording-test.cjs
+```
+
+## 素材说明
+
+- Three.js 随项目提供，[MIT 许可](game/LICENSE)。
+- 主角使用 MakeHuman 核心资产制作的头部，见[模型来源与 CC0 说明](game/portrait/SOURCES.md)。
+- 步态曲线来自 CMU Motion Capture Database，见[动作素材说明](game/motion/README.md)。
+- 品牌及产品名称归其权利人所有。车身为项目建模，见[车辆参考](game/sources-car.md)。

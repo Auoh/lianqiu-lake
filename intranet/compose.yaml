@@ -1,0 +1,14 @@
+services:
+  lakebound:
+    build: .
+    image: lakebound-intranet:local
+    ports:
+      - "${BIND_IP:-0.0.0.0}:${PORT:-8787}:8787"
+    environment:
+      BASE_PATH: "${BASE_PATH:-/}"
+      ROOMS: "${ROOMS:-0}"
+    read_only: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true

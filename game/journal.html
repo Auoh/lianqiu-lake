@@ -1,0 +1,50 @@
+<style>
+#launch{position:absolute;right:var(--g);top:calc(var(--g) + 68px);gap:12px;color:#102f37;border-radius:16px;padding:7px 17px;background:#ffdb89;box-shadow:0 6px 18px #041e3036;font-size:15px}
+#launch span{font-size:13px;font-weight:550}#launch svg{width:18px}#timeTag{position:absolute;top:calc(var(--g) + 122px);right:var(--g);padding:7px 14px;font:600 14px system-ui;letter-spacing:.04em;color:#fff}
+#book{background:#f6f6ef;color:#16343a;width:min(610px,94vw);padding:0;overflow:auto;overscroll-behavior:contain}
+#bookHead{background:#103e42;padding:21px 24px;color:#fff}#bookHead button{background:#ffffff17;color:white;border-radius:30px;min-height:36px;font-size:14px}#bookHead h2{font-size:23px}#bookHead p{font-size:14px;margin:4px 0 0;color:#bde8d7}
+#book section{padding:4px 22px 20px}#book nav{padding:15px 22px 8px;display:flex;gap:6px}#book nav button{background:transparent;flex:1;padding:0 6px;min-height:38px;color:#496064;font-size:15px;white-space:nowrap}#book nav button.sel,#book .pick.sel{background:#135e54;color:#fff}
+#outings button{width:100%;line-height:1.35;justify-content:start;text-align:left;gap:14px;background:transparent;padding:12px 8px;border-radius:0;border-bottom:1px solid #d8e0dc;color:#173b3b}
+#outings button:hover,#outings button.sel{background:#dfede5;border-radius:12px}
+#outings i{background:#dcebe4;color:#185852;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;font-style:normal}
+#outings span{flex:1}#outings b{font-size:16px}#outings small{display:block;color:#4e6866;margin-top:4px;font-size:13px;font-weight:450}#outings em{font-style:normal;color:#36715a;font-size:13px}
+#book h3{font-size:16px;margin:16px 0 10px}#book section p{font-size:14px;line-height:1.65;color:#47625f}#book .choicesRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}#book .choicesRow button{font-size:15px;min-height:40px;padding:0 14px}#book .primary{background:#135e54;color:white}#book input{accent-color:#175c54;font:inherit;min-width:0}
+#roomCode{padding:10px;border-radius:9px;border:1px solid #98afa9;background:#fff;width:155px;text-transform:uppercase}#records div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #d9e2dc;font-size:15px}
+#cameraControls{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:8px 10px;color:#fff;display:flex;align-items:center;gap:8px;white-space:nowrap;background:#0b2232e8;z-index:6;border-radius:26px}#cameraControls button{border-radius:24px;padding:0 13px;font-size:14px}#capture{background:#ffdb89;color:#1d3531}#lens{width:min(21vw,170px);accent-color:#ffdb89}#photoLabel{font:600 14px system-ui;text-align:center;position:absolute;bottom:66px;padding:7px 15px;background:#0b2232bd;border-radius:20px;left:50%;transform:translateX(-50%)}
+#quest{max-width:46vw}#book input[type=checkbox]{width:18px;height:18px}
+@media(max-width:720px){#book section{padding:0 15px 18px}#book nav{padding:12px 10px 5px;gap:0}#book nav button{font-size:14px}#launch{padding:0 10px;top:67px;gap:5px;font-size:14px;min-height:36px}#launch svg,#launch span{display:none}#timeTag{top:112px;font-size:12px;padding:5px 7px}#quest{min-width:0;max-width:63vw}#bookHead{padding:16px}#outings button{gap:9px}#cameraControls{gap:4px}#cameraControls button{padding:0 8px}}
+#playReel{display:flex;justify-content:space-between;width:100%;margin:5px 0 9px;background:linear-gradient(110deg,#103e42,#246d65);color:#fff6d9;padding:14px 17px}#playReel small{color:#b7e9d8}
+#passport{display:grid;grid-template-columns:1fr 1fr;gap:8px}#passport button{padding:12px 8px;gap:10px;justify-content:flex-start;text-align:left;font-size:14px;background:#e1ece6}#passport i{font:700 18px Georgia;color:#25605a;border:1px solid;border-radius:50%;padding:6px;width:36px;text-align:center}#passport small{display:block;font-weight:400;color:#49665d}#passport .visited i{background:#195e56;color:#fff3d6}#passport button:hover{background:#c5e5d5}
+#roll{position:fixed;inset:0;z-index:16;background:linear-gradient(#09212c66,transparent 16%,transparent 80%,#06121b99);pointer-events:none;border-block:4vh solid #04151b}
+#rollCaption{position:absolute;bottom:4%;left:5%;font:600 clamp(14px,1.3vw,22px) system-ui;letter-spacing:.2em;text-shadow:0 2px 12px #123}
+#rollKeys{position:absolute;top:3%;right:3%;display:flex;gap:6px;pointer-events:auto}#rollKeys button{background:#061f2c99;font-size:13px;padding:0 12px;min-height:36px;border-radius:20px}
+#rollTime{position:absolute;bottom:0;left:0;right:0;height:3px;background:#f6dca3;transform-origin:0 50%}
+@media(max-width:490px){#passport button{gap:4px;padding:9px 5px;font-size:12px}#passport i{font-size:14px;width:27px;padding:4px}#book nav button{font-size:13px;padding:0}}
+#book nav{flex-wrap:wrap}#book nav #tab5:not(.sel){color:#824317;background:#fae4bc}
+#festPanel{color:#163b3a;font-size:14px}#festPanel article{margin:11px 0 2px;padding:15px 17px;border-radius:14px;background:linear-gradient(124deg,#081e30a6,transparent 86%),var(--poster);color:#fff}
+#festPanel h2{margin:3px 0 9px;font-size:23px;letter-spacing:.04em}
+#festPanel article button{font-size:14px;background:#fff3cd;color:#193338;padding:8px 15px;min-height:39px;white-space:normal;text-align:left}
+#festPanel .festTabs{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+#festPanel .festTabs button,#festPanel .choicesRow button:not(.primary){background:#e1ebe7;color:#244b46}
+#festPanel .festTabs button{font-size:14px;padding:8px 6px;min-height:37px;flex:1 0 auto}
+#festPanel button:hover{filter:brightness(.93)}#festPanel button[aria-pressed=true]{background:#1b544b;color:white}
+#festPanel .festNews{margin-top:12px;border-block:1px solid #c2d5cb;padding-top:12px}
+#festPanel h3{margin:4px 0}#festPanel p{margin:4px 0 9px;color:#304e48}
+#festPanel small{display:block;font-size:12px;line-height:1.6;opacity:.88}#festPanel a{color:#106551;text-underline-offset:3px}
+#festPanel .choicesRow{margin:8px 0;gap:10px}#festPanel #festNote{line-height:1.6;color:#9b511c;margin:10px 0}
+#festPanel details{margin:11px 0;border-top:1px solid #c3d4cb}#festPanel summary{cursor:pointer;padding:13px 0 5px;font-weight:700}
+#festPanel .festAwards{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#festPanel .festAwards div{padding:9px;border-radius:9px;color:#516768;background:#e6ebe8}
+#festPanel .festAwards .won{color:#0e5345;background:#cfe7d8}
+@media(max-width:480px){#book #sheet5{padding-inline:13px}#festPanel .festTabs button{font-size:12px}#book nav{padding-inline:12px}}
+</style>
+<dialog id="book" aria-labelledby="journalTitle">
+<div id="bookHead"><div class="row"><h2 id="journalTitle">练秋湖手记</h2><button data-close="book">继续漫游</button></div><p id="bookStats"></p></div>
+<nav><button id="tab0">玩法</button><button id="tab1">光影</button><button id="tab2">同游</button><button id="tab3">成绩</button><button id="tab4">展馆</button><button id="tab5">展会</button><button id="tab6">邮局</button></nav>
+<section id="sheet0"><button id="playReel"><span>▶　湖畔一分钟</span><small>K 播放　·　H 隐藏界面</small></button><div id="outings"></div><div class="choicesRow"><button id="freeRide">结束挑战</button><button id="goMap">八区地图</button><button id="goPhoto">自由摄影</button></div></section>
+<section id="sheet1" hidden><h3>时间</h3><div id="dayPicks" class="choicesRow"></div><h3>天气</h3><div id="rainPicks" class="choicesRow"></div><p>自动模式下，约 12 分钟走过一天。雨天可在享界 S9T 座舱观察雨刮，湿滑路面的制动距离也会增加。</p><label class="choicesRow"><input type="checkbox" id="ambience">环境声 · 鸟鸣、步行、雨声与列车</label><label class="choicesRow"><input type="checkbox" id="announce">小火车中文报站</label><p>语音使用浏览器提供的系统语音，车站信息也会显示在画面中。</p><div class="choicesRow"><button class="primary" id="shoot">摄影模式</button><button id="tuning">画质设置</button></div></section>
+<section id="sheet2" hidden><h3>一起逛练秋湖</h3><p>局域网同游时，大家打开主机提供的同一地址，输入相同的房间码。默认单人，加入后共享临时编号、游戏里的位置和移动状态。最多显示附近 7 位伙伴。</p><div class="choicesRow"><input id="roomCode" aria-label="房间码" placeholder="4–12 位字母或数字" maxlength="12"><button id="makeRoom">随机生成</button></div><div class="choicesRow"><button class="primary" id="joinRoom">加入房间</button><button id="quitRoom">离开</button></div><p id="roomState" role="status"></p><p id="roomTip"></p></section>
+<section id="sheet3" hidden><h3>我的手记</h3><div id="records"></div><h3>环湖计时 · 本机前五名</h3><p id="times"></p><p id="rewardInfo"></p></section>
+<section id="sheet4" hidden><h3>环湖集章 · 游戏主题馆</h3><p id="passStatus"></p><div id="passport"></div><p>进入任一建筑的首层，按 E 收集印章。每个区都有一个主题，点选展馆后跟随地面指引，步行进馆。H1 与 D3 的任务交互也会自动盖章。</p></section><section id="sheet5" hidden><div id="festPanel"></div></section><section id="sheet6" hidden><button id="playHistory">▶　从一部电话到练秋湖　·　54 秒</button><p>选一站导航，进楼收信，猜对年份就能寄出。集齐三封信，可以导出纪念票。时光邮局和展线为游戏创作。</p><p id="mailInfo"></p><button class="primary" id="ticket" hidden>保存纪念票</button><div id="letters"></div><p><a href="https://www.huawei.com/cn/corporate-information" target="_blank" rel="noopener noreferrer">华为发展历程 ↗</a></p></section></dialog>
+<div id="roll" hidden><div id="rollCaption"></div><div id="rollKeys"><button id="reelPrev">上一镜</button><button id="reelNext">下一镜</button><button id="endReel">退出　Esc</button></div><i id="rollTime"></i></div>
+<div id="cameraControls" hidden><span id="photoLabel"></span><button id="closeCamera">退出</button><input type="range" id="lens" aria-label="镜头视野" min="24" max="90" value="54"><button id="guideShot">取景</button><button id="capture">拍照</button></div>

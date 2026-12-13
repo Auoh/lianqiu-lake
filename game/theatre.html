@@ -1,0 +1,6 @@
+<style>
+#sheet6 article{padding:14px 0;border-top:1px solid #ced9d1}#sheet6 article small{float:right;color:#975134}#sheet6 p{font-size:13px;margin:7px 0}#sheet6 a{color:#16554d}#sheet6 button,#theatre button{padding:9px 16px;border-radius:9px;min-height:38px;font-size:14px}#book button#playHistory{background:#174e45;color:#fff;width:100%;justify-content:flex-start;padding:18px;margin-bottom:8px}
+#theatre{padding:16px;width:min(94vw,1100px);max-height:96dvh;background:#0a1723;color:#eaf2f6;border-radius:16px}
+#theatre::backdrop{background:#040b12dd}#theatre video{display:block;max-height:70dvh;width:100%;aspect-ratio:16/9;background:#070f16}#theatre div{display:flex;align-items:center;gap:9px;flex-wrap:wrap}#theatre button{background:#1d3445;color:#fff}#theatre .current{background:#72e0cc;color:#123633}#filmHeading{margin-right:auto}#filmStatus{font-size:12px;color:#acbcc7}#filmChapters{margin-top:12px}
+</style>
+<dialog id="theatre" aria-label="展馆放映厅"><div><b id="filmHeading"></b><small id="filmStatus"></small><button hidden id="theatreCC" aria-pressed="true">字幕</button><button id="filmBack">返回手记　×</button></div><video controls playsinline preload="none" id="filmVideo"></video><div id="filmChapters"></div></dialog>
