@@ -36,6 +36,8 @@ const car=group();let garageModel=0,paintColor=0,wheels=[],shell,bodyMat,brakeMa
 const modelCache=new Map();
 function assemble(id,color){
  garageModel=id;paintColor=color;
+ carFloor.material.map=id===2?touringShadow:carShadow;
+ carFloor.position.y=id===2?.004:.055;
  if(shell)shell.visible=false;
  if(modelCache.has(id)){let v=modelCache.get(id);shell=v.shell;wheels=v.wheels;bodyMat=v.bodyMat;brakeMat=v.brakeMat;shell.visible=true;bodyMat.color.set(colorsCar[color][1]);return}
  shell=group(car);wheels=[];bodyMat=finish(colorsCar[color][1],.34,.25);brakeMat=basic(0xe52826);

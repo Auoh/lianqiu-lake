@@ -30,7 +30,19 @@ for(let s of [-1,1]){mesh(cat,new T.ConeGeometry(.094,.163,4),ginger,s*.12,.624,
 const catTail=group(cat,0,.247,-.24);line3(catTail,[[0,0,0],[.04,.12,-.19],[.122,.39,-.194],[.17,.411,-.098]],.044,ginger);cat.rotation.y=pi*.66;
 const carShadow=texture(128,128,(c,w,h)=>{let g=c.createRadialGradient(64,64,3,64,64,64);g.addColorStop(0,'#111827be');g.addColorStop(.59,'#11182798');g.addColorStop(1,'#11182700');c.fillStyle=g;c.fillRect(0,0,128,128)});
 function shadow(p,w,d,offset=.055){let o=mesh(p,new T.PlaneGeometry(w,d),basic(0xffffff,{map:carShadow,transparent:true,depthWrite:false}),0,offset,0);o.rotation.x=-pi/2;return o}
-shadow(car,3.33,6.95);let feet=shadow(avatar.o,1.04,1.15);shadow(bike,.71,2.18);shadow(cat,.74,.93);for(let n of npc)shadow(n.h.o,1,1);
+// Bake the S9T tyre footprints into the existing shadow plane. Its top edge is -Z.
+const carFloor=shadow(car,3.33,6.95);
+const touringShadow=texture(192,384,(c,w,h)=>{
+ c.drawImage(carShadow.image,0,0,w,h);
+ for(const z of [1.555,-1.495])for(const x of [-.849,.849]){
+  const u=w*(.5+x/3.33),v=h*(.5+z/6.95);
+  const shade=c.createRadialGradient(u,v,2,u,v,22);
+  shade.addColorStop(0,'#02060afa');shade.addColorStop(.31,'#03060bec');
+  shade.addColorStop(.59,'#05091177');shade.addColorStop(1,'#05091100');
+  c.fillStyle=shade;c.fillRect(u-22,v-22,44,44)
+ }
+});
+let feet=shadow(avatar.o,1.04,1.15);shadow(bike,.71,2.18);shadow(cat,.74,.93);for(let n of npc)shadow(n.h.o,1,1);
 train.rotation.y=pi/2;train.position.set(-44,1.43,42);
 // The staff member at the bridge greets a passing visitor once. The gesture
 // uses existing joints and follows the visitor only inside a forward cone.

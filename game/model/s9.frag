@@ -281,6 +281,11 @@ void main(){
    float hood=smoothstep(.34,.92,n.y)*smoothstep(1.12,1.67,P.z);
    float peak=max(max(c.r,c.g),c.b);
    c=mix(c,c/(1.+.52*peak)+base*light*.17,hood*(setup.x<.5?.88:.38));
+   // Keep the green pigment visible under wet sky reflections, even at distant LODs.
+   if(setup.x>.5 && lacquer.g>lacquer.r*1.16 && lacquer.g>lacquer.b){
+    vec3 fill=base*vec3(.92,1.,.86)*(.25+.75*sat(.45+.55*n.y));
+    c+=fill*lqWet*(.15+.30*lqNight);
+   }
    if(setup.x>.5 && lqWet>.02 && setup.w>-.5){
     // Car-space beads stay on the hood and doors as the camera moves.
     // Fade out before the droplets become smaller than a screen pixel.

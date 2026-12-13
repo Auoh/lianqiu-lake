@@ -32,6 +32,9 @@ node_modules/
 /README.local.md
 /docs/*
 !/docs/lianqiu.jpg
+!/docs/s9t-headlamp.jpg
+!/docs/s9t-night.jpg
+!/docs/s9t-rain.gif
 /game/deep/
 /game/booth-*/
 /game/wing-film/
