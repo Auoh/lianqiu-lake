@@ -2,6 +2,7 @@
 import base64, hashlib, gzip, json, re, shutil
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
+from pwa import icon
 D=Path(__file__).resolve().parent
 G=D.parent/'game'
 ROOT=D.parent.parent
@@ -13,6 +14,65 @@ def splice(s,left,right,insert):
 def once(s,a,b):
  assert s.count(a)==1,a
  return s.replace(a,b)
+def make_pwa(files):
+ icons={'pwa-192.png':icon(192),'pwa-512.png':icon(512),
+  'pwa-512-maskable.png':icon(512,True),'apple-touch-icon.png':icon(180)}
+ manifest={
+  'name':'练秋湖假日 · LAKEBOUND','short_name':'练秋湖假日',
+  'description':'湖畔园区漫游：选车、驾驶、乘环湖列车、钓鱼与蛛丝摆荡。',
+  'id':'./','start_url':'./','scope':'./','display':'fullscreen',
+  'display_override':['fullscreen','standalone'],'orientation':'landscape',
+  'background_color':'#0b353e','theme_color':'#0b353e','lang':'zh-CN',
+  'categories':['games','lifestyle'],
+  'icons':[
+   {'src':'./pwa-192.png','sizes':'192x192','type':'image/png','purpose':'any'},
+   {'src':'./pwa-512.png','sizes':'512x512','type':'image/png','purpose':'any'},
+   {'src':'./pwa-512-maskable.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]}
+ precache=(['./','./index.html']+['./'+p for p in files if p!='index.html']
+  +['./manifest.webmanifest','./sw.js']+['./'+n for n in icons])
+ stamp=hashlib.sha256(''.join(k+hashlib.sha256(v).hexdigest() for k,v in sorted(files.items())).encode()).hexdigest()[:12]
+ sw="""'use strict';
+const VERSION=__VER__;
+const CACHE='lakebound-'+VERSION;
+const PRECACHE=__LIST__;
+self.addEventListener('install',event=>{
+ event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(PRECACHE)).then(()=>self.skipWaiting()));
+});
+self.addEventListener('activate',event=>{
+ event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('lakebound-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+});
+self.addEventListener('fetch',event=>{
+ const request=event.request;
+ if(request.method!=='GET')return;
+ const url=new URL(request.url);
+ if(url.origin!==location.origin)return;
+ if(request.mode==='navigate'){
+  event.respondWith((async()=>{
+   try{
+    const response=await fetch(request);
+    if(response.ok){const copy=response.clone();const cache=await caches.open(CACHE);await cache.put('./index.html',copy);}
+    return response;
+   }catch{
+    return (await caches.match('./index.html'))||(await caches.match('./'))||Response.error();
+   }
+  })());
+  return;
+ }
+ if(url.pathname.endsWith('/sw.js')||url.pathname.endsWith('/manifest.webmanifest'))return;
+ event.respondWith((async()=>{
+  const hit=await caches.match(request,{ignoreSearch:true});
+  if(hit)return hit;
+  const response=await fetch(request);
+  if(response.ok){const copy=response.clone();const cache=await caches.open(CACHE);cache.put(request,copy).catch(()=>{});}
+  return response;
+ })());
+});
+""".replace('__VER__',json.dumps(stamp)).replace('__LIST__',json.dumps(precache))
+ out=dict(icons)
+ out['manifest.webmanifest']=json.dumps(manifest,ensure_ascii=False,indent=2).encode('utf8')
+ out['sw.js']=sw.encode('utf8')
+ return out
+
 def make(lite):
  out=D.parent/'site'
  www=out/'public'
@@ -84,18 +144,28 @@ def make(lite):
  # Keep developer notes in the kit. Remove only whole-line JS/GLSL comments from the web payload.
  game=re.sub(r'(?m)^[ \t]*//[^\n]*$', '', game)
  links=[asset('boot',read('boot.js')),asset('three',engine),asset('lake',game)]
- page=page.replace('</head>','<link rel="icon" href="data:,"></head>')+'\n'+''.join('<script src="'+url+'"></script>' for url in links)+'</body></html>'
+ head=('<link rel="icon" href="data:,">'
+  '<link rel="manifest" href="./manifest.webmanifest">'
+  '<meta name="theme-color" content="#0b353e">'
+  '<meta name="mobile-web-app-capable" content="yes">'
+  '<meta name="apple-mobile-web-app-capable" content="yes">'
+  '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
+  '<meta name="apple-mobile-web-app-title" content="练秋湖假日">'
+  '<link rel="apple-touch-icon" href="./apple-touch-icon.png">')
+ page=page.replace('</head>',head+'</head>')+'\n'+''.join('<script src="'+url+'"></script>' for url in links)+'</body></html>'
  files['index.html']=page.encode()
  paths=[]
  for path,data in files.items():
   (www/path).write_bytes(data);paths.append('public/'+path)
+ pwa=make_pwa(files)
+ for name,data in pwa.items():(www/name).write_bytes(data)
  for f in ['serve.py','Dockerfile','compose.yaml','check.py','.dockerignore']:
   shutil.copyfile(D/f,out/f);paths.append(f)
  shutil.copyfile(G/'LICENSE',out/'THREE-LICENSE.txt');paths.append('THREE-LICENSE.txt')
  htmljs=sum(len(gzip.compress(v,9,mtime=0)) for k,v in files.items() if not k.endswith(('bin','mp4')))
  first=htmljs+sum(v for k,v in models.items() if k.endswith('preview'))
  print('Lakebound','first',first,'with road',first+models['s9t-road'],'models',models)
- assert first<900000 and len(page)<40000
- report={'first_bytes_gzip':first,'default_after_road_bytes':first+models['s9t-road'],'models':models,'sha256':dict(media,**{k:hashlib.sha256(v).hexdigest() for k,v in files.items()})}
+ assert first<900000 and len(page)<43000
+ report={'first_bytes_gzip':first,'default_after_road_bytes':first+models['s9t-road'],'models':models,'sha256':dict(media,**{k:hashlib.sha256(v).hexdigest() for k,v in files.items()}),'pwa':{k:hashlib.sha256(v).hexdigest() for k,v in pwa.items()}}
  (out/'manifest.json').write_text(json.dumps(report,indent=2),'utf8');paths.append('manifest.json')
 if __name__=='__main__':make(False)

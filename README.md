@@ -21,6 +21,26 @@ python -B start.py --play
 
 在 Linux 和 macOS 上可将 `python` 换成 `python3`。启动脚本默认监听本机回环地址，具体端口以终端为准。也可以在构建后用 Chrome 或 Edge 打开根目录生成的 `Play.html`。存档保存在当前浏览器，切换端口或打开方式可能使用不同的存档。
 
+## 在手机上运行
+
+构建产物支持三种触达方式：
+
+1. **手机浏览器（局域网，零改动）**：在电脑上构建并让服务监听局域网地址，手机连同一 Wi-Fi 访问。
+
+   ```sh
+   python -B build.py
+   python -B site/serve.py --host 0.0.0.0 --port 8787
+   ```
+
+   终端会打印 `http://<电脑局域网 IP>:8787/`。游戏已针对触屏适配：左下角虚拟摇杆、右下角奔跑/跳跃/回正按钮、右侧「蛛丝摆荡」按钮；首次点按页面会尝试进入全屏。建议横屏使用。该方式为纯 HTTP，不支持 Service Worker 离线缓存。
+
+2. **PWA（可安装，支持离线）**：`build.py` 现在会生成 `manifest.webmanifest`、`sw.js` 和 PWA 图标，并注入到 `site/public/index.html`。通过 HTTPS（例如反向代理并配置 TLS 证书）访问后，Android Chrome 会出现「安装应用」，iOS Safari 可在分享菜单选择「添加到主屏幕」。Service Worker 首次加载时会预缓存核心脚本与模型（不含影片大文件），断网后仍可游玩；新构建会自动按内容哈希更新缓存版本。
+   - 局域网 HTTP 下浏览器不提供 Service Worker 权限，因此手机浏览器直连时离线能力不生效，属正常现象。
+
+3. **Android 安装包**：`mobile/` 下是已生成的 Capacitor 9.2.0 安卓壳（横屏 + 沉浸式全屏），直接打包 `site/public`。构建需要 JDK 21 与 Android SDK（compileSdk 37），步骤见 [mobile/README.md](mobile/README.md)。当前开发机缺少这些工具，尚未产出 APK。
+
+外网访问可直接使用仓库自带的 GitHub Pages 自动部署工作流（`.github/workflows/pages.yml`，纯静态托管，PWA 随 HTTPS 生效）；需要联机房间时使用 Cloudflare Tunnel 或 VPS + Caddy 反代 `site/serve.py`。完整步骤与配置见 [deploy/README.md](deploy/README.md)。
+
 ## 试玩路线
 
 | 操作 | 用法 |

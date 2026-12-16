@@ -24,6 +24,41 @@
   const task=download(path).finally(()=>pending.delete(path));pending.set(path,task);return task
  }
  globalThis.lakeBoot={bytes,stage,fail,rooms:document.documentElement.dataset.rooms==='on'};
+ let touchUI=false;
+ try{touchUI=matchMedia('(pointer: coarse)').matches||innerWidth<=760}catch{}
+ const native=typeof Capacitor!=='undefined'&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();
+ if(touchUI){
+  const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch{return false}};
+  let wakeLock=null,tried=false;
+  const lockLandscape=()=>{try{const o=screen.orientation;if(o&&o.lock)Promise.resolve(o.lock('landscape')).catch(()=>{})}catch{}};
+  const wake=()=>{
+   try{
+    if(document.hidden||wakeLock||!navigator.wakeLock||!navigator.wakeLock.request)return;
+    navigator.wakeLock.request('screen').then(lock=>{wakeLock=lock;lock.addEventListener('release',()=>{wakeLock=null})}).catch(()=>{})
+   }catch{}
+  };
+  const immersive=()=>{
+   if(native||standalone()){wake();return}
+   const root=document.documentElement;
+   if(document.fullscreenElement||document.webkitFullscreenElement){lockLandscape();wake();return}
+   const request=root.requestFullscreen||root.webkitRequestFullscreen;
+   if(request){
+    try{
+     const task=request.call(root,{navigationUI:'hide'});
+     if(task&&task.then)task.then(()=>{lockLandscape();wake()}).catch(()=>{});
+     else{wake()}
+    }catch{wake()}
+   }else{wake()}
+  };
+  addEventListener('pointerdown',()=>{if(tried)return;tried=true;immersive()},{capture:true,passive:true});
+  addEventListener('contextmenu',e=>{const t=e.target;if(t&&t.closest&&t.closest('input,textarea,a'))return;e.preventDefault()});
+  addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+  document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)lockLandscape()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+ }
+ if(!native&&typeof navigator!=='undefined'&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
+ }
  addEventListener('error',e=>{
   if(!el('loading').hidden)fail(e.target?.tagName==='SCRIPT'?'资源加载失败，请检查内网连接后重试。':'启动失败，请使用启用硬件加速的 Chrome 或 Edge。')
  },true);

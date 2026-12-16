@@ -428,7 +428,7 @@ const silk=(()=>{
  function hud(){
   const b=$('webFly'),button=$('webRace');
   b.hidden=!flying&&(!trail.unlocked||gearBlocked()||!!passport.venue()||!!workPass.prompt());
-  if(!b.hidden)b.textContent=flying?(landing?'着陆中…':'X　着陆'):'X　蛛丝摆荡';
+  if(!b.hidden)b.textContent=coarse()?(flying?(landing?'着陆中…':'着陆'):'蛛丝摆荡'):(flying?(landing?'着陆中…':'X　着陆'):'X　蛛丝摆荡');
   button.hidden=b.hidden||flying||!zone();
   if(!flying)return;
   $('marker').hidden=$('orient').hidden=$('quickTrail').hidden=true;

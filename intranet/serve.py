@@ -59,6 +59,15 @@ class Site:
             ct={'js':'text/javascript; charset=utf-8','html':'text/html; charset=utf-8','bin':'application/octet-stream'}[path.split('.')[-1]]
             compressed=None if path.endswith('.bin') else gzip.compress(data,9,mtime=0)
             self.files[path]=(data,compressed,ct,hashlib.sha256(data).hexdigest()[:20])
+        for path,digest in manifest.get('pwa',{}).items():
+            if not re.fullmatch(r'[a-z0-9-]+\.(webmanifest|js|png)',path):
+                raise ValueError(path)
+            source=ROOT/'public'/path
+            data=source.read_bytes()
+            if hashlib.sha256(data).hexdigest()!=digest: raise ValueError('Invalid asset '+path)
+            ct={'webmanifest':'application/manifest+json; charset=utf-8','js':'text/javascript; charset=utf-8','png':'image/png'}[path.rsplit('.',1)[-1]]
+            compressed=None if path.endswith('.png') else gzip.compress(data,9,mtime=0)
+            self.files[path]=(data,compressed,ct,digest[:20])
     def online(self,raw):
         try:
             p=json.loads(raw.decode('utf8'))
@@ -173,7 +182,7 @@ class Handler(BaseHTTPRequestHandler):
         compressed=zipped is not None and any(s.strip().split(';')[0]=='gzip' and not re.search(r';\s*q=0(?:\.0*)?\s*$',s) for s in accepts.split(','))
         tag='"'+digest+('-gz' if compressed else '')+'"'
         headers={'ETag':tag,'Vary':'Accept-Encoding'}
-        policy='no-cache' if path=='index.html' else 'public, max-age=31536000, immutable'
+        policy='no-cache' if not path.startswith('assets/') else 'public, max-age=31536000, immutable'
         if self.headers.get('If-None-Match')==tag:return self.send(304,kind=kind,policy=policy,headers=headers)
         if kind=='video/mp4':return self.send_film(raw,policy,headers)
         if compressed:headers['Content-Encoding']='gzip'

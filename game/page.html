@@ -77,6 +77,32 @@ dialog{width:min(490px,93vw);max-height:91dvh;padding:23px;border:0;color:#142f3
 #fishPower:after{position:absolute;content:"";height:14px;top:-4px;width:4px;border-radius:3px;left:var(--t);background:white;box-shadow:0 0 4px #113c45}
 #fishPower:not([hidden])~#lakeCast{min-height:55px}
 @media(max-width:650px){#lakeHud{top:32%;font-size:11px}#lakeHud:has(#lakeCast:not([hidden])){padding:8px}#fishTip{font-size:13px}.nearby{display:grid;grid-template-columns:1fr 1fr}}
+</style><style>
+html,body{overscroll-behavior:none;touch-action:manipulation}
+body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+@media(pointer:coarse),(max-width:760px){
+ body header{top:max(var(--g),env(safe-area-inset-top));left:max(var(--g),env(safe-area-inset-left));right:max(var(--g),env(safe-area-inset-right))}
+ body #quest{top:calc(70px + env(safe-area-inset-top));left:max(var(--g),env(safe-area-inset-left))}
+ body #launch{top:calc(67px + env(safe-area-inset-top));right:max(var(--g),env(safe-area-inset-right))}
+ body #timeTag{top:calc(112px + env(safe-area-inset-top))}
+ body #stick{left:max(18px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom))}
+ body #pad{right:max(18px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom))}
+ body #mapbtn{bottom:max(153px,calc(env(safe-area-inset-bottom) + 153px))}
+ body #mode{bottom:max(160px,calc(env(safe-area-inset-bottom) + 160px));right:max(var(--g),env(safe-area-inset-right))}
+ body #dock{right:max(20px,env(safe-area-inset-right));bottom:max(94px,calc(env(safe-area-inset-bottom) + 94px))}
+ body #toast{top:calc(33% + env(safe-area-inset-top))}
+ body #lakeHud{top:calc(32% + env(safe-area-inset-top));right:max(var(--g),env(safe-area-inset-right))}
+ body #silkBar{bottom:max(149px,calc(env(safe-area-inset-bottom) + 149px))}
+ body #cancel{top:max(var(--g),env(safe-area-inset-top));right:max(var(--g),env(safe-area-inset-right))}
+ body #modelhead{left:max(var(--g),env(safe-area-inset-left));top:max(var(--g),env(safe-area-inset-top))}
+ body .choices{bottom:max(var(--g),env(safe-area-inset-bottom))}
+}
+@media(max-height:560px){
+ body #mapbtn{bottom:max(119px,calc(env(safe-area-inset-bottom) + 119px))}
+}
+@media(max-height:490px){
+ body #silkBar{bottom:max(22px,calc(env(safe-area-inset-bottom) + 22px))}
+}
 </style></head>
 <body><canvas id="world" aria-label="练秋湖开放街区"></canvas>
 <main id="ui"><section id="lakeHud"><div id="fishTip" hidden></div><div id="fishPower" hidden></div><span id="catchLog" hidden></span><details id="fishBook" hidden><summary>水湾鱼谱</summary><div id="fishPages"></div></details><button hidden id="lakeCast">E　抛竿</button><button hidden id="moor">靠岸</button></section><button id="arriveSkip" hidden class="glass">F　跳过</button><span id="arriveLabel" hidden class="glass"></span><button hidden class="roadGrip" id="roadGrip0">+</button><button hidden class="roadGrip" id="roadGrip1">+</button><button hidden class="roadGrip" id="roadGrip2">+</button><button hidden class="roadGrip" id="roadGrip3">+</button><canvas hidden id="backGuide"></canvas><span hidden id="clearance"></span>

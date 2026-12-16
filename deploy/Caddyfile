@@ -1,0 +1,13 @@
+# Lakebound HTTPS reverse proxy.
+#
+# Usage:
+#   export LAKE_DOMAIN=lake.example.com
+#   caddy validate --config deploy/Caddyfile
+#   sudo -E caddy run --config deploy/Caddyfile
+#
+# Start the backend first:
+#   python3 -B site/serve.py --host 127.0.0.1 --port 8787 --rooms
+
+{$LAKE_DOMAIN} {
+	reverse_proxy 127.0.0.1:8787
+}

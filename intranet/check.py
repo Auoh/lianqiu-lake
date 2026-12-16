@@ -67,7 +67,35 @@ def test():
         assert send(site,url,headers={'If-None-Match':h['ETag']})[0]==304
         assert not send(site,url,'HEAD')[2]
     assert abs(total-manifest['first_bytes_gzip'])<64
-    assert b'data-rooms="on"' in send(site,'/lake/',headers={'Accept-Encoding':'gzip;q=0'})[2]
+    pwa=manifest.get('pwa',{})
+    assert set(pwa)>={'manifest.webmanifest','sw.js','pwa-192.png','pwa-512.png','pwa-512-maskable.png','apple-touch-icon.png'}
+    for path,digest in pwa.items():
+        url=site.base+path
+        code,h,data=send(site,url)
+        assert code==200 and int(h['Content-Length'])==len(data),path
+        if path.endswith('.png'):
+            assert h['Content-Type']=='image/png' and data[:8]==b'\x89PNG\r\n\x1a\n' and not h.get('Content-Encoding')
+        else:
+            assert h['Content-Encoding']=='gzip'
+            data=gzip.decompress(data)
+        assert h['Cache-Control']=='no-cache',path
+        assert hashlib.sha256(data).hexdigest()==digest,path
+        assert send(site,url,headers={'If-None-Match':h['ETag']})[0]==304,path
+        if path=='manifest.webmanifest':
+            m=json.loads(data)
+            assert m['display']=='fullscreen' and m['start_url']=='./' and m['scope']=='./' and m['orientation']=='landscape'
+            assert m['background_color']==m['theme_color']=='#0b353e'
+            assert {i['src'] for i in m['icons']}>={'./pwa-192.png','./pwa-512.png','./pwa-512-maskable.png'}
+        if path=='sw.js':
+            text=data.decode('utf8')
+            assert "location.origin" in text and "lakebound-" in text
+            for name in manifest['sha256']:
+                if not name.endswith('.mp4'):assert './'+name in text, name
+            for name in pwa:assert './'+name in text, name
+    page=send(site,'/lake/',headers={'Accept-Encoding':'gzip;q=0'})[2]
+    assert b'data-rooms="on"' in page
+    assert b'<link rel="manifest" href="./manifest.webmanifest">' in page
+    assert b'apple-touch-icon' in page and b'viewport-fit=cover' in page
     assert send(site,'/lake/healthz')[2]==b'ok\n'
     assert send(site,'/lake/serve.py')[0]==404 and send(site,'/api/room')[0]==404
     def join(i,r='TEST',quit=False):
@@ -125,7 +153,8 @@ if __name__=='__main__':
     if a.live:
         con=http.client.HTTPConnection('127.0.0.1',a.live,timeout=5)
         path=Site(a.base).base
-        for suffix in ['healthz','']+list(json.loads((ROOT/'manifest.json').read_text('utf8'))['sha256'])[1:]:
+        manifest=json.loads((ROOT/'manifest.json').read_text('utf8'))
+        for suffix in ['healthz','']+list(manifest['sha256'])[1:]+list(manifest.get('pwa',{})):
             con.request('GET',path+suffix,headers={'Accept-Encoding':'gzip'})
             r=con.getresponse();data=r.read()
             if r.getheader('Content-Encoding')=='gzip':data=gzip.decompress(data)

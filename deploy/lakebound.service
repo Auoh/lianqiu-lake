@@ -1,0 +1,17 @@
+[Unit]
+Description=Lakebound web server
+After=network.target
+
+[Service]
+Type=simple
+User=lakebound
+Group=lakebound
+WorkingDirectory=/opt/lianqiu-lake
+ExecStart=/usr/bin/python3 -B site/serve.py --host 127.0.0.1 --port 8787 --rooms
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

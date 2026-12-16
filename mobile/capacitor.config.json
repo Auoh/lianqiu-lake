@@ -1,0 +1,12 @@
+{
+  "appId": "com.lianqiu.lakebound",
+  "appName": "练秋湖假日",
+  "webDir": "../site/public",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0b353e"
+  }
+}

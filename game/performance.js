@@ -5,7 +5,8 @@ try{
  if(Number.isInteger(prefs?.choice)&&prefs.choice>=-1&&prefs.choice<=3)choice=prefs.choice;
  displayFPS=prefs?.fps!==false
 }catch{}
-const startTier=2;
+const touchStart=matchMedia('(pointer: coarse)').matches||innerWidth<=760;
+const startTier=touchStart?1:2;
 let tier=choice<0?startTier:choice,scaleFactor=1,reportedFPS=0,slow=0,fast=0,settle=1;
 function size(){
  repaintWorld=true;let w=max(1,innerWidth),h=max(1,innerHeight);

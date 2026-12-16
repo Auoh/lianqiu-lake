@@ -1,0 +1,16 @@
+# Cloudflare named tunnel example.
+# Replace the tunnel name/UUID and hostname with your own values.
+#
+# Setup:
+#   cloudflared tunnel login
+#   cloudflared tunnel create lakebound
+#   cloudflared tunnel route dns lakebound lake.example.com
+# Run:
+#   cloudflared tunnel --config deploy/cloudflared.yml run
+
+tunnel: lakebound
+
+ingress:
+  - hostname: lake.example.com
+    service: http://127.0.0.1:8787
+  - service: http_status:404

@@ -28,6 +28,7 @@ if __name__=='__main__':
  }
 """.replace('__DATA__',json.dumps(binaries))+boot[boot.index(' function bytes'):]
  boot=boot.replace("if(location.protocol==='file:')","if(false)").replace(" stage(28,"," lakeBoot.ok=true;stage(28,")
+ boot=boot.replace("if(!native&&typeof navigator!=='undefined'&&'serviceWorker' in navigator&&","if(false&&'serviceWorker' in navigator&&")
  boot=boot.replace("正在加载练秋湖街区","正在打开本地园区")
  # Relative file media is streamed by the browser. Never embed the 880 MB of video into JavaScript.
  game=game.replace('./assets/film-','./site/public/assets/film-')
@@ -36,6 +37,8 @@ if __name__=='__main__':
  (D/'local.js').write_text(boot+'\n'+engine+'\n;if(lakeBoot.ok)(()=>{\n'+game+'\n})();\n','utf8')
  for entry,mode in [('Play',''),('Films','films'),('Harmony','harmony-film')]:
   page=html[:html.index('<script src=')].replace('<html lang="zh-CN"','<html data-tour="'+mode+'" lang="zh-CN"')+'<script src="./local.js"></script></body></html>'
-  assert 'data-tour=' in page
+  # The single-file launchers have no sibling manifest, service worker or icons.
+  page=re.sub(r'<link rel="manifest"[^>]*>|<meta name="theme-color"[^>]*>|<meta name="mobile-web-app-capable"[^>]*>|<meta name="apple-mobile-web-app[^>]*>|<link rel="apple-touch-icon"[^>]*>','',page)
+  assert 'data-tour=' in page and 'manifest.webmanifest' not in page
   (D/(entry+'.html')).write_text(page,'utf8')
  print('OK Play.html / Films.html / Harmony.html. HTTP optional.')
